@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="icon" type="image/png" href="/anda-removebg-preview.png"> <!-- For a .png favicon -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="index.css">
+     
+</head>
+<body>
+  <div id="loader" class="loader">
+    <div class="loader-background"></div>
+    <div class="rotating-dots">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</div>
+
+  <h1>Login</h1>
+  <form id="loginForm">
+    <label for="email">VIT Email-id:</label>
+    <input type="email" id="email" required>
+    <label for="registrationNumber">Registration Number:</label>
+    <input type="text" id="registrationNumber" required>
+    <label for="password">Password:</label>
+    <input type="password" id="password" required>
+    <button type="submit">Login</button>
+    <p id="errorMessage"></p>
+  </form>
+  
+  <script src="common.js"></script>
+  <script src="loader.js"></script>
+</body>
+</html>

@@ -1,1 +1,3 @@
-# attendance-management-_fe
+# Exc-attendance-fe
+Attendance management System
+#Attendace manager

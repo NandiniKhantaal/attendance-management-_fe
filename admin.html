@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel</title>
+  <link rel="icon" type="image/png" href="/anda-removebg-preview.png"> <!-- For a .png favicon -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+ 
+</head>
+<body>
+  <h1>Admin Panel</h1>
+  <button id="logoutButton">Logout</button>
+   <div id="loader" class="loader">
+    <div class="loader-background"></div>
+    <div class="rotating-dots">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</div>
+
+  <!-- Trigger Buttons for Modals -->
+  <button class="open-modal" data-modal="createEventModal">Create Event and Post Attendance</button>
+  <button class="open-modal" data-modal="viewAttendanceModal">View and Download Attendance</button>
+  <button class="open-modal" data-modal="eventSummaryModal">All Posted Events Summary</button>
+
+  <!-- Modal Background -->
+  <div id="modalBackground" class="modal-background">
+
+    <!-- Create Event Modal -->
+    <div id="createEventModal" class="modal-content">
+      <button class="close-modal" aria-label="Close Modal">&times;</button>
+      <h2>Create Event and Post Attendance</h2>
+      <label for="eventName">Event Name:</label>
+      <input type="text" id="eventName" required>
+      <label for="eventDate">Event Date:</label>
+      <input type="date" id="eventDate" required>
+      <label for="eventStartTime">Event Start Time:</label>
+      <input type="time" id="eventStartTime" required>
+      <label for="eventEndTime">Event End Time:</label>
+      <input type="time" id="eventEndTime" required>
+      <button id="createEvent">Create Event</button>
+
+      <h3>Mark Attendance</h3>
+      <label for="searchStudent">Search by Registration Number:</label>
+      <input type="text" id="searchStudent" placeholder="Enter registration number">
+      <table>
+        <thead>
+          <tr>
+            <th>Registration Number</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="studentsTableBody"></tbody>
+      </table>
+      <button id="postAttendance">Post Attendance</button>
+      <p id="eventMessage"></p>
+    </div>
+
+    <!-- View Attendance Modal -->
+    <div id="viewAttendanceModal" class="modal-content">
+      <button class="close-modal" aria-label="Close Modal">&times;</button>
+      <h2>View and Download Attendance</h2>
+      <label for="viewEventName">Event Name:</label>
+      <input type="text" id="viewEventName" required>
+      <label for="viewEventDate">Event Date:</label>
+      <input type="date" id="viewEventDate" required>
+      <label for="eventStartTime">Event Start Time:</label>
+    <input type="time" id="viewEventStartTime" required>
+    <label for="eventEndTime">Event End Time:</label>
+    <input type="time" id="viewEventEndTime" required>
+      <button id="viewAttendance">View Attendance</button>
+      <button id="downloadAttendance">Download Attendance (Excel)</button>
+
+      <h3>Attendance Records</h3>
+      <label for="searchStudent1">Search by Registration Number:</label>
+      <input type="text" id="searchStudent1" placeholder="Enter registration number">
+      <table>
+        <thead>
+          <tr>
+            <th>Registration Number</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="attendanceTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Event Summary Modal -->
+    <div id="eventSummaryModal" class="modal-content">
+      <button class="close-modal" aria-label="Close Modal">&times;</button>
+      <h2>All Posted Events Summary</h2>
+      <table>
+        <thead>
+  <tr>
+    <th>Event Name</th>
+    <th>Event Date</th>
+    <th>Start Time</th>
+    <th>End Time</th>
+    <th>Present Count</th>
+    <th>Absent Count</th>
+    <th>Actions</th>  
+  </tr>
+</thead>
+        <tbody id="eventSummaryTableBody"></tbody>
+      </table>
+      <button id="viewEventSummary">Load Event Summaries</button>
+    </div>
+  </div>
+
+  <!-- Edit Attendance Modal -->
+  <div id="editAttendanceModal" class="modal-content" style="display: none;">
+    <button class="close-modal" aria-label="Close Modal">&times;</button>
+    <h2>Edit Attendance</h2>
+    <input type="hidden" id="editStudentId">
+    <input type="hidden" id="editEventName">
+    <input type="hidden" id="editEventDate">
+    <input type="hidden" id="editEventStartTime">
+    <input type="hidden" id="editEventEndTime">
+    
+    <div>
+      <label for="editStudentName">Student Name:</label>
+      <input type="text" id="editStudentName" readonly>
+    </div>
+    <div>
+      <label for="editStudentRegistration">Registration Number:</label>
+      <input type="text" id="editStudentRegistration" readonly>
+    </div>
+    <div>
+      <label for="editAttendanceStatus">Attendance Status:</label>
+      <select id="editAttendanceStatus">
+        <option value="present">Present</option>
+        <option value="absent">Absent</option>
+      </select>
+    </div>
+    <button id="saveEditedAttendance">Save Changes</button>
+  </div>
+
+  <script src="admin.js"></script>
+  <script src="loader.js"></script>
+ 
+</body>
+</html>
